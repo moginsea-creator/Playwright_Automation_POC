@@ -40,7 +40,34 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+
+    // Project 1: Authentication setup
     {
+        name: 'setup',
+        testMatch: '**/auth.setup.ts',
+    },
+
+    // Project 2: Normal tests
+    {
+        name: 'chromium',
+        testIgnore: '**/customer/**',
+        dependencies: ['setup'],
+        use: {
+            ...devices['Desktop Chrome'],
+        },
+    },
+
+    // Project 3: Customer tests using saved login session
+    {
+        name: 'customer-chromium',
+        testMatch: '**/customer/**/*.spec.ts',
+        dependencies: ['setup'],
+        use: {
+            ...devices['Desktop Chrome'],
+            storageState: 'playwright/.auth/user.json',
+        },
+    },
+  /*{
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
     },

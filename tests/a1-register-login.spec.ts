@@ -42,6 +42,7 @@ test('A1 - Register user through API and login through UI', async ({ request, pa
 
     // STEP 8: Verify successful login
     await loginPage.verifyLogin('Amit');
+   // await expect(page.getByTestId('page-title')).toHaveText('My account');
 
 });
 //npx playwright test tests/a1-register-login.spec.ts --headed  --project=chromium --debug --config=playwright.config.ts --workers=1 --reporter=html
