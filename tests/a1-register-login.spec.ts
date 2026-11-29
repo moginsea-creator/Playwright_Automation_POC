@@ -56,6 +56,8 @@ test('A1 - Register user through API and login through UI', async ({ request, pa
 
 
 /* 
+
+other example of API call
 import { test, expect } from '@playwright/test';
 
 test('A1 - Register user through API and login through UI', async ({ request, page }) => {
