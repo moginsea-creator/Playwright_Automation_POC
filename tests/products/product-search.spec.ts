@@ -17,3 +17,5 @@ test('A3 - Search for a product', async ({ page }) => {
         .toBeVisible();
 
 });
+
+//npx playwright test tests/products/product-search.spec.ts --headed

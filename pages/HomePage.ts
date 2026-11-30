@@ -28,5 +28,23 @@ export class HomePage {
         });
 
     }
+    // Get all product names
+async getProductNames() {
+
+    return await this.page.locator('[data-test="product-name"]')
+        .allTextContents();
+
+}
+// Get all product prices
+async getProductPrices() {
+
+    const prices = await this.page.locator('[data-test="product-price"]')
+        .allTextContents();
+
+    return prices.map(price =>
+        Number(price.replace(/[^0-9.]/g, ''))
+    );
+
+}
 
 }
