@@ -1,0 +1,32 @@
+import { Page, expect } from '@playwright/test';
+
+export class HomePage {
+
+    constructor(private page: Page) {}
+
+    // Open homepage
+    async openHomePage() {
+
+        await this.page.goto('/');
+
+    }
+
+    // Search for a product
+    async searchProduct(productName: string) {
+
+        await this.page.getByTestId('search-query').fill(productName);
+
+        await this.page.getByRole('button', { name: 'Search' }).click();
+
+    }
+
+    // Sort products
+    async sortProducts(sortOption: string) {
+
+        await this.page.getByTestId('sort').selectOption({
+            label: sortOption
+        });
+
+    }
+
+}

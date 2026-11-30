@@ -7,9 +7,9 @@ test('A2 - Verify customer session is reused', async ({ page }) => {
 
     // STEP 2: Verify customer is already logged in
     await expect(page.getByText('Amit')).toBeVisible();
-    //await expect(page.getByTestId('page-title')).toHaveText('My account');
+    await expect(page.getByTestId('page-title')).toHaveText('My account');
 
     console.log('Customer session reused successfully!');
 
 });
-//npx playwright test tests/customer/customer-session.spec.ts --headed
+//npx playwright test tests/customer/customer-session.spec.ts
