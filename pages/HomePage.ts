@@ -48,3 +48,17 @@ async getProductPrices() {
 }
 
 }
+
+
+
+/*
+// To Filter products by category
+async filterByCategory(categoryName: string) {
+
+    await this.page.getByRole('checkbox', {
+        name: categoryName
+    }).check();
+
+}
+
+*/ 
