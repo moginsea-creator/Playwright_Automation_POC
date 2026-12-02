@@ -37,38 +37,28 @@ test('A5 - Add multiple products and update quantity', async ({ page }) => {
     // STEP 6: Verify updated quantity
     await cartPage.verifyQuantity('Pliers', 2);
 
+    // STEP 7: Get product price
+    const productPrice = await cartPage.getProductPrice('Pliers');
 
+   // STEP 8: Calculate expected line total
+     const expectedLineTotal = productPrice * 2;
 
+   // STEP 9: Verify individual product total
+     await expect.poll(() => cartPage.getLineTotal('Pliers')).toBeCloseTo(expectedLineTotal, 2);
 
+   // STEP 10: Get all line totals
+     const pliersTotal = await cartPage.getLineTotal('Pliers');
+     const hammerTotal = await cartPage.getLineTotal('Claw Hammer');
 
+   // STEP 11: Calculate expected cart total
+      const expectedCartTotal = pliersTotal + hammerTotal;
 
-// STEP 7: Get product price
-const productPrice = await cartPage.getProductPrice('Pliers');
-
-// STEP 8: Calculate expected line total
-const expectedLineTotal = productPrice * 2;
-
-// STEP 9: Verify individual product total
-await expect.poll(
-    () => cartPage.getLineTotal('Pliers')
-).toBeCloseTo(expectedLineTotal, 2);
-
-// STEP 10: Get all line totals
-const pliersTotal = await cartPage.getLineTotal('Pliers');
-const hammerTotal = await cartPage.getLineTotal('Claw Hammer');
-
-// STEP 11: Calculate expected cart total
-const expectedCartTotal = pliersTotal + hammerTotal;
-
-// STEP 12: Verify cart total
-await expect.poll(
-    () => cartPage.getCartTotal()
-).toBeCloseTo(expectedCartTotal, 2);
-
-
-
-
+   // STEP 12: Verify cart total
+      await expect.poll(
+        () => cartPage.getCartTotal()
+        ).toBeCloseTo(expectedCartTotal, 2);
 });
+
 
 //npx playwright test tests/products/cart-quantity.spec.ts --headed
 
