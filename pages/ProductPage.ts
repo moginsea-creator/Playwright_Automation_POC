@@ -3,9 +3,9 @@ import { Page, expect } from '@playwright/test';
 export class ProductPage {
     constructor(private page: Page) {}
 
-    async openHomePage() {
-        await this.page.goto('/');
-    }
+    //async openHomePage() {
+        //await this.page.goto('/');
+    //}
 
     async openProduct(productName: string) {
         await this.page.getByRole('heading', {
@@ -31,10 +31,7 @@ export class ProductPage {
     ).toContainText(count); //, { timeout: 10000 });
 }
  
-
-  
-
-    async verifyProductAdded() {
+ async verifyProductAdded() {
         await expect(
             this.page.getByTestId('nav-cart')
         ).toContainText('1');

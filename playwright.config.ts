@@ -54,6 +54,8 @@ export default defineConfig({
         dependencies: ['setup'],
         use: {
             ...devices['Desktop Chrome'],
+            //keep the login session for customer tests
+            storageState: 'playwright/.auth/user.json',
         },
     },
 

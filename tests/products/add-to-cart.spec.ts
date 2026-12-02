@@ -9,9 +9,9 @@ test('A5 - Add multiple products to cart', async ({ page }) => {
 
     // Add first product
     await homePage.openHomePage();
-    await homePage.searchProduct('Combination Pliers');
+    await homePage.searchProduct('Pliers');//('Combination Pliers');
 
-    await productPage.openProduct('Combination Pliers');
+    await productPage.openProduct('Pliers');//('Combination Pliers');
     await productPage.addToCart();
     await productPage.verifyCartCount('1');
 
@@ -32,11 +32,9 @@ test('A5 - Add multiple products to cart', async ({ page }) => {
     await expect(
        page.getByTestId('nav-cart')
             ).toContainText('2');
-
-
-
-    // Open cart
+// Open cart
     await productPage.openCart();
 });
+
 
 //npx playwright test tests/products/add-to-cart.spec.ts --headed
