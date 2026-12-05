@@ -48,7 +48,9 @@ test('A7.2 - Verify checkout with valid billing information', async ({ page }) =
     await checkoutPage.fillBillingAddress();
 
     // Verify checkout button is enabled
-    await expect(page.getByTestId('proceed-3')).toBeEnabled();
+    console.log('Checkout button enabled:',
+    await expect(page.getByTestId('proceed-3')).toBeEnabled()
+    );
 
 });
 
